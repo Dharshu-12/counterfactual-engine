@@ -5,6 +5,7 @@ import streamlit as st
 
 from core.config import APP_NAME, APP_TAGLINE, DB_PATH, get_gemini_key
 from core.database import fetch_history, init_db
+from core.state import get_clean, get_name
 from core.theme import apply_theme, card
 
 st.set_page_config(page_title=APP_NAME, page_icon="🧭", layout="wide")
@@ -39,8 +40,9 @@ c1, c2, c3, c4 = st.columns(4)
 c1.metric("Python", platform.python_version())
 c2.metric("Database", "Ready" if DB_PATH.exists() else "Missing")
 c3.metric("Gemini key", "Found" if get_gemini_key() else "Not set")
-c4.metric("Datasets loaded", "0")
+c4.metric("Active dataset", get_name() or "None")
 st.caption(
-    "Gemini is optional until Phase 10. Datasets appear here after Phase 2 (upload and preprocessing). "
-    "Current build: **Phase 1 - project structure**."
+    "Gemini is optional until Phase 10. "
+    + ("Cleaned data is ready for analysis. " if get_clean() is not None else "Open Data Explorer to load and clean a dataset. ")
+    + "Current build: **Phase 2 - dataset upload and preprocessing**."
 )
